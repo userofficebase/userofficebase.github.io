@@ -1,0 +1,777 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Microsoft 365 | Office Help</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff;
+    color: #242424;
+    line-height: 1.6;
+}
+
+/* Top notice */
+.top-notice {
+    background: #f4f4f4;
+    padding: 8px 15px;
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.microsoft-icon {
+    display: grid;
+    grid-template-columns: 15px 15px;
+    gap: 3px;
+}
+
+.microsoft-icon span {
+    width: 15px;
+    height: 15px;
+}
+
+.red { background: #f25022; }
+.green { background: #7fba00; }
+.blue { background: #00a4ef; }
+.yellow { background: #ffb900; }
+
+nav {
+    display: flex;
+    gap: 23px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: #242424;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #0067b8;
+    text-decoration: underline;
+}
+
+/* Main banner */
+.hero {
+    min-height: 540px;
+    padding: 65px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: linear-gradient(115deg, #f2f2f5, #e4eaf3);
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.eyebrow {
+    color: #0067b8;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 5vw, 62px);
+    line-height: 1.12;
+    font-weight: 600;
+    margin: 15px 0 22px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #383838;
+    margin-bottom: 28px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 21px;
+    background: #0067b8;
+    border: 2px solid #0067b8;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.25s;
+}
+
+.btn:hover {
+    background: #004e8c;
+    border-color: #004e8c;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #0067b8;
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+/* Office apps panel */
+.hero-image {
+    width: 43%;
+    max-width: 470px;
+    min-width: 280px;
+    padding: 28px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 18px 45px #00000015;
+}
+
+.hero-image h2 {
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.apps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.app {
+    padding: 17px 5px;
+    text-align: center;
+    background: #f4f6fa;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.app-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 21px;
+    font-weight: bold;
+    border-radius: 5px;
+    margin: 0 auto 9px;
+}
+
+.word { background: #185abd; }
+.excel { background: #107c41; }
+.powerpoint { background: #c43e1c; }
+.outlook { background: #0078d4; }
+.teams { background: #6264a7; }
+.onedrive { background: #168bd2; }
+
+/* Sections */
+.section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    max-width: 720px;
+    text-align: center;
+    margin: 0 auto 42px;
+}
+
+.section-title h2 {
+    font-size: clamp(29px, 3vw, 38px);
+    line-height: 1.25;
+    margin-bottom: 14px;
+}
+
+.section-title p {
+    color: #555;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    padding: 28px;
+    border: 1px solid #dedede;
+    background: white;
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px #00000012;
+}
+
+.card-number {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0067b8;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+.card p {
+    color: #555;
+    font-size: 15px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 17px;
+    color: #0067b8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* Contact section */
+.contact {
+    margin: 0 8% 65px;
+    padding: 38px;
+    background: #eef5fc;
+    border-left: 5px solid #0067b8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.contact h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.contact p {
+    color: #444;
+    margin-bottom: 6px;
+}
+
+/* FAQ */
+.faq {
+    max-width: 850px;
+    margin: auto;
+}
+
+details {
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 17px;
+}
+
+details p {
+    color: #555;
+    padding-top: 14px;
+}
+
+details a {
+    color: #0067b8;
+}
+
+/* Floating Call Now button */
+.floating-call {
+    position: fixed;
+    left: 20px;
+    bottom: 25px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 15px 23px;
+    background: #315efb;
+    color: white;
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    border-radius: 50px;
+    box-shadow: 0 8px 25px #00000035;
+    transition: all 0.25s ease;
+}
+
+.floating-call:hover {
+    background: #1746d2;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #00000040;
+}
+
+.call-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* Footer */
+footer {
+    padding: 35px 8%;
+    background: #f3f3f3;
+    color: #444;
+    font-size: 13px;
+}
+
+footer p {
+    margin-bottom: 12px;
+}
+
+footer a {
+    color: #0067b8;
+}
+
+/* Responsive design */
+@media (max-width: 850px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 50px 6%;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 500px;
+        min-width: 0;
+        align-self: center;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .contact {
+        margin: 0 6% 50px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 19px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .floating-call {
+        left: 12px;
+        bottom: 15px;
+        padding: 13px 18px;
+        font-size: 14px;
+    }
+
+    .apps {
+        gap: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Top notice -->
+<div class="top-notice">
+    Independent support information. Not an official Microsoft website.
+</div>
+
+<!-- Header -->
+<header>
+    <div class="logo">
+        <div class="microsoft-icon" aria-hidden="true">
+            <span class="red"></span>
+            <span class="green"></span>
+            <span class="blue"></span>
+            <span class="yellow"></span>
+        </div>
+        <span>Microsoft 365</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#install">Installation</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero banner -->
+<main>
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="eyebrow">Productivity and Office apps</div>
+
+        <h1>Office is now Microsoft 365</h1>
+
+        <p>
+            Explore Microsoft 365 apps and find helpful information
+            about downloading Office, signing in to your account,
+            installation and activation.
+        </p>
+
+        <div class="buttons">
+            <a class="btn"
+               href="https://www.microsoft365.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Get Microsoft 365
+            </a>
+
+            <a class="btn btn-outline" href="#install">
+                Installation Guide
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <h2>Your favorite Office apps</h2>
+
+        <div class="apps">
+            <div class="app">
+                <div class="app-icon word">W</div>
+                Word
+            </div>
+
+            <div class="app">
+                <div class="app-icon excel">X</div>
+                Excel
+            </div>
+
+            <div class="app">
+                <div class="app-icon powerpoint">P</div>
+                PowerPoint
+            </div>
+
+            <div class="app">
+                <div class="app-icon outlook">O</div>
+                Outlook
+            </div>
+
+            <div class="app">
+                <div class="app-icon teams">T</div>
+                Teams
+            </div>
+
+            <div class="app">
+                <div class="app-icon onedrive">☁</div>
+                OneDrive
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- Services -->
+<section class="section" id="services">
+
+    <div class="section-title">
+        <h2>How Can We Help You?</h2>
+        <p>
+            Browse common Microsoft 365 topics and find official
+            resources for your next steps.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-number">01 / DOWNLOAD</div>
+            <h3>Download Microsoft 365</h3>
+            <p>
+                Find the available download options for your
+                Microsoft 365 subscription or eligible Office purchase.
+            </p>
+            <a href="https://www.microsoft365.com/"
+               target="_blank" rel="noopener noreferrer">
+                Visit Microsoft 365 →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-number">02 / ACCOUNT</div>
+            <h3>Microsoft Account Sign In</h3>
+            <p>
+                Access account settings, review your subscriptions
+                and find the official account recovery options.
+            </p>
+            <a href="https://account.microsoft.com/"
+               target="_blank" rel="noopener noreferrer">
+                Manage Account →
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card-number">03 / SUPPORT</div>
+            <h3>Office Troubleshooting</h3>
+            <p>
+                Find official help for installation errors,
+                activation issues and other Microsoft product questions.
+            </p>
+            <a href="https://support.microsoft.com/"
+               target="_blank" rel="noopener noreferrer">
+                Visit Support →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+
+    <div>
+        <h2>Need Assistance?</h2>
+
+        <p>
+            Use the contact option or visit Microsoft's official
+            support website to find verified assistance.
+        </p>
+
+        <p>
+            <strong>
+                This phone number is not represented as an official
+                Microsoft support line.
+            </strong>
+        </p>
+    </div>
+
+    <a class="btn" href="tel:18065831511">
+        Call Now: 1-806-583-1511
+    </a>
+
+</section>
+
+<!-- Installation guide -->
+<section class="section" id="install">
+
+    <div class="section-title">
+        <h2>Microsoft 365 Installation Guide</h2>
+        <p>
+            Follow these general steps to get started with your
+            eligible Microsoft 365 subscription or Office purchase.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-number">STEP 1</div>
+            <h3>Sign In to Your Account</h3>
+            <p>
+                Visit Microsoft's official website and sign in
+                with the account associated with your purchase.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">STEP 2</div>
+            <h3>Find Your Product</h3>
+            <p>
+                Review your account's services, subscriptions
+                or purchase history to locate your product.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">STEP 3</div>
+            <h3>Install and Activate</h3>
+            <p>
+                Follow the official installation instructions
+                and sign in to activate an eligible Office license.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+
+    <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+        <p>Answers to common Microsoft 365 setup questions.</p>
+    </div>
+
+    <div class="faq">
+
+        <details>
+            <summary>Where can I download Microsoft 365?</summary>
+            <p>
+                Visit
+                <a href="https://www.microsoft365.com/"
+                   target="_blank" rel="noopener noreferrer">
+                    Microsoft365.com
+                </a>
+                and sign in with the Microsoft account associated
+                with your purchase or subscription.
+            </p>
+        </details>
+
+        <details>
+            <summary>How do I activate Office?</summary>
+            <p>
+                Open an Office app and sign in with the account
+                associated with your eligible license or subscription.
+                Follow any activation instructions displayed.
+            </p>
+        </details>
+
+        <details>
+            <summary>What if I already purchased Office?</summary>
+            <p>
+                Sign in to the Microsoft account used for the purchase
+                and check your services, subscriptions or order history.
+            </p>
+        </details>
+
+        <details>
+            <summary>Where can I get official Microsoft support?</summary>
+            <p>
+                Visit
+                <a href="https://support.microsoft.com/"
+                   target="_blank" rel="noopener noreferrer">
+                    Microsoft Support
+                </a>
+                for official troubleshooting and available contact options.
+            </p>
+        </details>
+
+        <details>
+            <summary>Is this an official Microsoft website?</summary>
+            <p>
+                No. This is an independently created informational
+                website and is not affiliated with Microsoft Corporation.
+            </p>
+        </details>
+
+    </div>
+</section>
+</main>
+
+<!-- Floating Call Now button: bottom-left -->
+<a class="floating-call"
+   href="tel:18065831511"
+   aria-label="Call Now at 1-806-583-1511">
+    <span class="call-icon">📞</span>
+    <span>Call Now</span>
+</a>
+
+<!-- Footer -->
+<footer>
+    <p>
+        <strong>Disclaimer:</strong>
+        This website is independently created and is not affiliated
+        with, endorsed by, or operated by Microsoft Corporation.
+        Microsoft 365, Office, Word, Excel, PowerPoint, Outlook,
+        Teams and OneDrive are trademarks of their respective owners.
+    </p>
+
+    <p>
+        For official downloads, account recovery, subscription management
+        and troubleshooting, use Microsoft's official websites.
+        Never share passwords or verification codes with unverified callers.
+    </p>
+
+    <p>
+        <a href="https://www.microsoft.com/microsoft-365"
+           target="_blank" rel="noopener noreferrer">
+            Official Microsoft 365 Website
+        </a>
+        |
+        <a href="https://support.microsoft.com/"
+           target="_blank" rel="noopener noreferrer">
+            Microsoft Support
+        </a>
+    </p>
+
+    <p>© 2026 Microsoft 365 Help Information</p>
+</footer>
+
+</body>
+</html>
+```
